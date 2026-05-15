@@ -22,7 +22,7 @@ export function LandingPage({ onLoginClick }: LandingPageProps) {
     <div className="min-h-screen bg-surface font-sans selection:bg-accent selection:text-white flex flex-col">
       {/* TopAppBar */}
       <header className="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-md">
-        <div className="flex justify-between items-center h-20 px-8 lg:px-16 max-w-[1440px] mx-auto">
+        <div className="flex justify-between items-center h-16 px-8 lg:px-16 max-w-[1440px] mx-auto">
           <div className="flex items-center gap-2">
             <Microscope className="w-6 h-6 text-brand" />
           </div>
@@ -43,9 +43,9 @@ export function LandingPage({ onLoginClick }: LandingPageProps) {
         </div>
       </header>
 
-      <main className="flex-1 flex flex-col">
+      <main className="flex-1 flex flex-col mt-16">
         {/* Minimal Hero */}
-        <section className="relative min-h-screen flex flex-col justify-center items-center px-8 lg:px-16 overflow-hidden">
+        <section className="relative min-h-[calc(100vh-4rem)] flex flex-col justify-center items-center px-8 lg:px-16 py-32 overflow-hidden">
           <div className="relative z-10 text-center max-w-4xl space-y-12">
             <motion.div
               initial={{ opacity: 0, y: 10 }}

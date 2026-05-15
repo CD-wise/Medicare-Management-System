@@ -1,6 +1,6 @@
 {
-  "name": "MLMS - Medical Lab System",
+  "name": "BioPath Labs",
   "description": "Comprehensive Medical Laboratory Management System with patient CRM, lab workflow automation, and real-time reporting.",
   "requestFramePermissions": [],
-  "majorCapabilities": []
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

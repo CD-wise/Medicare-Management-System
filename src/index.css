@@ -1,0 +1,50 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,wght@0,500;0,600;1,500;1,600&family=Space+Grotesk:wght@500;700&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Newsreader", ui-serif, Georgia, serif;
+  --font-display: "Newsreader", serif;
+  --font-mono: "Space Grotesk", ui-monospace, SFMono-Regular, monospace;
+
+  --color-brand: #000000;
+  --color-accent: #13677b; /* Teal */
+  --color-surface: #f8f9ff;
+  --color-on-surface: #0b1c30;
+  --color-outline: #76777d;
+  --color-outline-variant: #c6c6cd;
+}
+
+@layer base {
+  body {
+    @apply bg-surface text-on-surface font-sans antialiased;
+  }
+
+  h1, h2, h3, .serif {
+    @apply font-serif italic;
+  }
+}
+
+.fine-line {
+    border-width: 0.5px;
+}
+
+.sighting-mark {
+    position: relative;
+}
+
+.sighting-mark::before, .sighting-mark::after {
+    content: '';
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border-color: var(--color-outline);
+}
+
+.sighting-mark-tl::before { top: -4px; left: -4px; border-top: 1px solid; border-left: 1px solid; }
+.sighting-mark-br::after { bottom: -4px; right: -4px; border-bottom: 1px solid; border-right: 1px solid; }
+
+.institutional-grid {
+  background-image: radial-gradient(var(--color-outline-variant) 0.5px, transparent 0.5px);
+  background-size: 24px 24px;
+}

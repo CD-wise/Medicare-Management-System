@@ -25,14 +25,14 @@ export function Dashboard() {
         <p className="text-slate-500">Real-time statistics and operational insights for today.</p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
         {STATS.map((stat, i) => (
           <motion.div
             key={stat.label}
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: i * 0.1 }}
-            className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow"
+            className="bg-white p-4 sm:p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow"
           >
             <div className="flex items-center justify-between mb-4">
               <div className={`p-3 rounded-xl ${stat.bg}`}>
@@ -48,17 +48,17 @@ export function Dashboard() {
         ))}
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <div className="lg:col-span-2 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 overflow-hidden">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8">
+        <div className="lg:col-span-2 bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6 overflow-hidden">
           <div className="flex items-center justify-between mb-6">
             <h3 className="text-lg font-bold">Recent Lab Activity</h3>
             <button className="text-sm text-accent font-medium hover:underline">View all</button>
           </div>
-          <div className="space-y-4">
+          <div className="space-y-3">
             {[1, 2, 3, 4, 5].map((_, i) => (
-              <div key={i} className="flex items-center justify-between p-4 rounded-xl border border-slate-100 hover:bg-slate-50 transition-colors">
+              <div key={i} className="flex flex-col sm:flex-row items-start sm:items-center justify-between p-4 rounded-xl border border-slate-100 hover:bg-slate-50 transition-colors gap-4">
                 <div className="flex items-center gap-4">
-                  <div className="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center font-bold text-slate-400">
+                  <div className="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center font-bold text-slate-400 shrink-0">
                     {['SJ', 'MP', 'TK', 'WL', 'RB'][i]}
                   </div>
                   <div>
@@ -66,7 +66,7 @@ export function Dashboard() {
                     <p className="text-xs text-slate-500">Patient: Sarah Jenkins • MRN: 48293</p>
                   </div>
                 </div>
-                <div className="flex items-center gap-3">
+                <div className="flex items-center justify-between w-full sm:w-auto gap-3 border-t sm:border-t-0 pt-3 sm:pt-0">
                   <span className={`px-2 py-1 rounded text-[10px] font-bold uppercase tracking-wider ${
                     i === 0 ? 'bg-amber-100 text-amber-700' : 'bg-green-100 text-green-700'
                   }`}>
@@ -79,7 +79,7 @@ export function Dashboard() {
           </div>
         </div>
 
-        <div className="bg-brand text-white rounded-2xl p-8 relative overflow-hidden flex flex-col justify-between">
+        <div className="bg-brand text-white rounded-2xl p-6 sm:p-8 relative overflow-hidden flex flex-col justify-between min-h-[300px]">
           <div className="relative z-10">
             <div className="w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center mb-6">
               <Activity className="w-6 h-6 text-accent" />

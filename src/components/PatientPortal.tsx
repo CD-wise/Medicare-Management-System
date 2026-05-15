@@ -20,23 +20,23 @@ export function PatientPortal() {
   const { user } = useAuth();
 
   return (
-    <div className="max-w-6xl mx-auto space-y-10 pb-20">
+    <div className="max-w-6xl mx-auto space-y-6 sm:space-y-10 pb-20 px-0 sm:px-4">
       {/* Welcome Hero */}
-      <section className="bg-brand text-white rounded-3xl p-8 md:p-12 relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-8">
+      <section className="bg-brand text-white rounded-none sm:rounded-3xl p-6 sm:p-12 relative overflow-hidden flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
         <div className="relative z-10 max-w-xl">
-           <h1 className="text-3xl md:text-5xl font-serif font-bold italic mb-4 leading-tight">Welcome back, <span className="text-accent underline decoration-4 underline-offset-8">{(user?.name || 'Patient').split(' ')[0]}</span>.</h1>
-           <p className="text-slate-400 text-lg leading-relaxed mb-8">Maintain full control over your health records. Your latest results are ready for review.</p>
-           <div className="flex flex-wrap gap-4">
-              <button className="bg-accent hover:bg-accent/90 text-white px-8 py-3 rounded-xl font-bold flex items-center gap-2 transition-all shadow-xl shadow-accent/20">
+           <h1 className="text-3xl sm:text-5xl font-serif font-bold italic mb-4 leading-tight">Welcome back, <span className="text-accent underline decoration-4 underline-offset-8">{(user?.name || 'Patient').split(' ')[0]}</span>.</h1>
+           <p className="text-slate-400 text-base sm:text-lg leading-relaxed mb-8">Maintain full control over your health records. Your latest results are ready for review.</p>
+           <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
+              <button className="bg-accent hover:bg-accent/90 text-white px-8 py-3 rounded-xl font-bold flex items-center justify-center gap-2 transition-all shadow-xl shadow-accent/20 w-full sm:w-auto">
                  <Calendar className="w-5 h-5" />
-                 Book New Appointment
+                 Book Appointment
               </button>
-              <button className="bg-white/10 hover:bg-white/20 px-8 py-3 rounded-xl font-bold border border-white/10 transition-all">
+              <button className="bg-white/10 hover:bg-white/20 px-8 py-3 rounded-xl font-bold border border-white/10 transition-all w-full sm:w-auto">
                  Contact Doctor
               </button>
            </div>
         </div>
-        <div className="hidden lg:block relative z-10">
+        <div className="hidden lg:block relative z-10 shrink-0">
            <div className="w-64 h-64 bg-accent/10 rounded-full flex items-center justify-center p-8 border border-white/5 backdrop-blur-xl">
               <Activity className="w-32 h-32 text-accent" />
            </div>
@@ -50,31 +50,34 @@ export function PatientPortal() {
         {/* Main Feed Column */}
         <div className="lg:col-span-2 space-y-8">
           {/* Active Lab Processing */}
-          <div className="bg-white rounded-3xl border border-slate-200 p-8 shadow-sm overflow-hidden relative">
-             <div className="flex items-center justify-between mb-8">
+          <div className="bg-white rounded-2xl sm:rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm overflow-hidden relative">
+             <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-8 gap-4">
                 <div>
-                   <h3 className="text-xl font-bold tracking-tight">Active Test Status</h3>
+                   <h3 className="text-lg sm:text-xl font-bold tracking-tight">Active Test Status</h3>
                    <p className="text-sm text-slate-500">Real-time update from our laboratory.</p>
                 </div>
-                <AlertCircle className="w-6 h-6 text-accent animate-pulse" />
+                <div className="flex items-center gap-2 text-accent">
+                  <span className="text-xs font-bold uppercase tracking-widest">Live Updates</span>
+                  <AlertCircle className="w-5 h-5 animate-pulse" />
+                </div>
              </div>
              
              <div className="relative">
-                <div className="absolute left-4 top-0 bottom-0 w-0.5 bg-slate-100" />
-                <div className="space-y-10 pl-12">
+                <div className="absolute left-3 sm:left-4 top-0 bottom-0 w-0.5 bg-slate-100" />
+                <div className="space-y-8 sm:space-y-10 pl-10 sm:pl-12">
                    {[
                      { label: 'Sample Collected', date: 'Sat, 9:20 AM', status: 'Completed', icon: ShieldCheck },
                      { label: 'Analyzing Sample', date: 'Sat, 11:45 AM', status: 'Active', icon: Activity },
                      { label: 'Result Verification', date: 'Awaiting', status: 'Pending', icon: Clock },
                    ].map((step, i) => (
                      <div key={step.label} className="relative">
-                        <div className={`absolute -left-[45px] top-0 w-7 h-7 rounded-full flex items-center justify-center z-10 border-4 border-white ${
+                        <div className={`absolute -left-[38px] sm:-left-[45px] top-0 w-6 h-6 sm:w-7 sm:h-7 rounded-full flex items-center justify-center z-10 border-4 border-white ${
                           step.status === 'Completed' ? 'bg-green-500 text-white' : 
                           step.status === 'Active' ? 'bg-accent animate-ping' : 'bg-slate-200 text-slate-400'
                         }`}>
                            {step.status === 'Completed' && <ShieldCheck className="w-3 h-3" />}
                         </div>
-                        {step.status === 'Active' && <div className="absolute -left-[45px] top-0 w-7 h-7 rounded-full bg-accent z-10 border-4 border-white" />}
+                        {step.status === 'Active' && <div className="absolute -left-[38px] sm:-left-[45px] top-0 w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-accent z-10 border-4 border-white" />}
                         
                         <div>
                            <h4 className={`font-bold ${step.status === 'Pending' ? 'text-slate-400' : 'text-brand'}`}>{step.label}</h4>
@@ -87,8 +90,8 @@ export function PatientPortal() {
           </div>
 
           {/* Test History Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-             <div className="bg-white rounded-3xl border border-slate-200 p-6 flex flex-col justify-between hover:shadow-lg transition-all group">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+             <div className="bg-white rounded-2xl sm:rounded-3xl border border-slate-200 p-6 flex flex-col justify-between hover:shadow-lg transition-all group">
                 <div>
                    <div className="w-12 h-12 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center mb-6">
                       <FileText className="w-6 h-6" />

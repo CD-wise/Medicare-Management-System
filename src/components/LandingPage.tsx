@@ -50,12 +50,12 @@ export function LandingPage({ onLoginClick }: LandingPageProps) {
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              className="space-y-4"
+              className="space-y-4 px-4"
             >
-              <p className="font-mono text-[10px] text-accent tracking-[0.4em] uppercase">
+              <p className="font-mono text-[9px] sm:text-[10px] text-accent tracking-[0.4em] uppercase">
                 Biological Intelligence
               </p>
-              <h1 className="font-serif text-5xl md:text-8xl leading-[1.1] tracking-tight">
+              <h1 className="font-serif text-4xl sm:text-6xl md:text-8xl leading-[1.1] tracking-tight">
                 Healthcare, <br />
                 <span className="italic font-bold text-brand">Re-Engineered</span>
               </h1>
@@ -65,7 +65,7 @@ export function LandingPage({ onLoginClick }: LandingPageProps) {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.2 }}
-              className="text-lg text-outline max-w-xl mx-auto leading-relaxed border-l border-outline-variant pl-8 py-2 text-left md:text-center md:border-l-0 md:pl-0"
+              className="text-base sm:text-lg text-outline max-w-xl mx-auto leading-relaxed border-l border-outline-variant pl-6 sm:pl-8 py-2 text-left md:text-center md:border-l-0 md:pl-0 px-4"
             >
               BioPath Labs provides high-precision clinical diagnostics powered by predictive molecular intelligence.
             </motion.p>
@@ -74,15 +74,15 @@ export function LandingPage({ onLoginClick }: LandingPageProps) {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3 }}
-              className="flex flex-col md:flex-row justify-center gap-6 pt-4"
+              className="flex flex-col sm:flex-row justify-center gap-4 sm:gap-6 pt-4 px-8"
             >
               <button 
                 onClick={onLoginClick}
-                className="bg-brand text-white px-12 py-5 font-mono text-[10px] uppercase tracking-[0.2em] flex items-center justify-center gap-3 transition-transform hover:scale-[1.02]"
+                className="bg-brand text-white px-8 sm:px-12 py-4 sm:py-5 font-mono text-[10px] uppercase tracking-[0.2em] flex items-center justify-center gap-3 transition-transform hover:scale-[1.02]"
               >
                 Access Portal <ArrowIcon className="w-4 h-4" />
               </button>
-              <button className="border border-outline-variant px-12 py-5 font-mono text-[10px] uppercase tracking-[0.2em] hover:bg-white transition-all">
+              <button className="border border-outline-variant px-8 sm:px-12 py-4 sm:py-5 font-mono text-[10px] uppercase tracking-[0.2em] hover:bg-white transition-all">
                 Test Menu
               </button>
             </motion.div>

@@ -84,7 +84,17 @@ const MENU_ITEMS = [
   },
 ];
 
-export function Sidebar({ activeTab, setActiveTab }: { activeTab: string, setActiveTab: (id: string) => void }) {
+export function Sidebar({ 
+  activeTab, 
+  setActiveTab,
+  isMobileOpen,
+  setIsMobileOpen
+}: { 
+  activeTab: string, 
+  setActiveTab: (id: string) => void,
+  isMobileOpen?: boolean,
+  setIsMobileOpen?: (open: boolean) => void
+}) {
   const { user, logout } = useAuth();
   const [isOpen, setIsOpen] = React.useState(true);
 
@@ -94,20 +104,44 @@ export function Sidebar({ activeTab, setActiveTab }: { activeTab: string, setAct
 
   return (
     <>
+      {/* Mobile Backdrop */}
+      <AnimatePresence>
+        {isMobileOpen && (
+          <motion.div 
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setIsMobileOpen?.(false)}
+            className="fixed inset-0 bg-black/50 z-50 lg:hidden"
+          />
+        )}
+      </AnimatePresence>
+
       <div 
-        className={`h-screen bg-brand text-white transition-all duration-300 flex flex-col z-50 ${isOpen ? 'w-64' : 'w-20'}`}
+        className={`fixed inset-y-0 left-0 lg:static h-screen bg-brand text-white transition-all duration-300 flex flex-col z-[60] shadow-2xl lg:shadow-none ${
+          isMobileOpen ? 'translate-x-0 w-64' : '-translate-x-full lg:translate-x-0'
+        } ${isOpen ? 'lg:w-64' : 'lg:w-20'}`}
       >
         <div className="p-6 flex items-center justify-between">
-          <div className={`flex items-center gap-3 overflow-hidden ${!isOpen && 'justify-center w-full'}`}>
+          <div className={`flex items-center gap-3 overflow-hidden ${!isOpen && 'lg:justify-center lg:w-full'}`}>
             <TestTube2 className="w-8 h-8 text-accent shrink-0" />
-            {isOpen && <span className="font-serif font-bold text-xl tracking-tight whitespace-nowrap">MLMS <span className="text-accent underline decoration-2 underline-offset-4">Lab</span></span>}
+            {(isOpen || isMobileOpen) && <span className="font-serif font-bold text-xl tracking-tight whitespace-nowrap">MLMS <span className="text-accent underline decoration-2 underline-offset-4">Lab</span></span>}
           </div>
-          <button onClick={() => setIsOpen(!isOpen)} className="p-1 hover:bg-brand-light rounded-md hidden lg:block">
+          <button 
+            onClick={() => setIsOpen(!isOpen)} 
+            className="p-1 hover:bg-brand-light rounded-md hidden lg:block"
+          >
             {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
+          <button 
+            onClick={() => setIsMobileOpen?.(false)} 
+            className="p-1 hover:bg-brand-light rounded-md lg:hidden"
+          >
+            <X className="w-6 h-6" />
           </button>
         </div>
 
-        <nav className="flex-1 px-3 space-y-1 mt-4">
+        <nav className="flex-1 px-3 space-y-1 mt-4 overflow-y-auto custom-scrollbar">
           {filteredItems.map((item) => {
             const Icon = item.icon;
             const isActive = activeTab === item.id;
@@ -115,15 +149,15 @@ export function Sidebar({ activeTab, setActiveTab }: { activeTab: string, setAct
               <button
                 key={item.id}
                 onClick={() => setActiveTab(item.id)}
-                className={`w-full flex items-center gap-4 px-4 py-3 rounded-lg transition-all group ${
+                className={`w-full flex items-center gap-4 px-4 py-3 rounded-lg transition-all group relative ${
                   isActive 
                     ? 'bg-accent text-white shadow-lg shadow-accent/20' 
                     : 'text-slate-400 hover:bg-brand-light hover:text-white'
                 }`}
               >
                 <Icon className={`w-5 h-5 shrink-0 transition-transform ${isActive ? 'scale-110' : 'group-hover:scale-110'}`} />
-                {isOpen && <span className="font-medium text-sm">{item.label}</span>}
-                {isActive && isOpen && (
+                {(isOpen || isMobileOpen) && <span className="font-medium text-sm">{item.label}</span>}
+                {isActive && (isOpen || isMobileOpen) && (
                   <motion.div layoutId="active-nav" className="absolute left-0 w-1 h-6 bg-white rounded-r-full" />
                 )}
               </button>
@@ -137,7 +171,7 @@ export function Sidebar({ activeTab, setActiveTab }: { activeTab: string, setAct
             className="w-full flex items-center gap-4 px-4 py-3 text-slate-400 hover:text-red-400 hover:bg-red-500/10 rounded-lg transition-all"
           >
             <LogOut className="w-5 h-5 shrink-0" />
-            {isOpen && <span className="font-medium text-sm">Sign Out</span>}
+            {(isOpen || isMobileOpen) && <span className="font-medium text-sm">Sign Out</span>}
           </button>
         </div>
       </div>

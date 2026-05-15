@@ -12,13 +12,14 @@ import { Appointments } from './components/Appointments';
 import { PatientPortal } from './components/PatientPortal';
 import { LandingPage } from './components/LandingPage';
 import { UserRole } from './types';
-import { LogIn, Microscope, Heart } from 'lucide-react';
+import { LogIn, LogOut, Microscope, Menu as MenuIcon } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 
 function AppContent() {
   const { user, login, loading } = useAuth();
   const [activeTab, setActiveTab] = useState('dashboard');
   const [showAuth, setShowAuth] = useState(false);
+  const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
 
   if (loading) {
     return (
@@ -44,14 +45,14 @@ function AppContent() {
               ← Back to Site
            </button>
         </nav>
-        <div className="flex-1 flex items-center justify-center px-4 py-10">
-          <div className="max-w-md w-full bg-white p-8 rounded-3xl border border-slate-200 shadow-xl">
-          <div className="flex flex-col items-center mb-8">
-            <div className="w-16 h-16 bg-brand rounded-2xl flex items-center justify-center mb-4">
-              <Microscope className="w-10 h-10 text-accent" />
+        <div className="flex-1 flex items-center justify-center px-4 py-6 sm:py-10">
+          <div className="max-w-md w-full bg-white p-6 sm:p-8 rounded-2xl sm:rounded-3xl border border-slate-200 shadow-xl">
+          <div className="flex flex-col items-center mb-6 sm:mb-8">
+            <div className="w-12 h-12 sm:w-16 sm:h-16 bg-brand rounded-xl sm:rounded-2xl flex items-center justify-center mb-4">
+              <Microscope className="w-8 h-8 sm:w-10 sm:h-10 text-accent" />
             </div>
-            <h1 className="text-3xl font-serif font-bold text-center">Medical Laboratory Management</h1>
-            <p className="text-slate-500 text-sm text-center mt-2">Secure access for authorized personnel and patients.</p>
+            <h1 className="text-2xl sm:text-3xl font-serif font-bold text-center">Medical Laboratory Management</h1>
+            <p className="text-slate-500 text-xs sm:text-sm text-center mt-2">Secure access for authorized personnel and patients.</p>
           </div>
 
           <div className="space-y-4">
@@ -60,11 +61,10 @@ function AppContent() {
                 login(UserRole.PATIENT);
                 setActiveTab('portal');
               }}
-              className="w-full py-5 px-6 bg-accent text-white rounded-2xl font-bold flex items-center justify-between group hover:scale-[1.02] transition-all shadow-lg shadow-accent/20"
+              className="w-full py-4 sm:py-5 px-6 bg-accent text-white rounded-xl sm:rounded-2xl font-bold flex items-center justify-between group hover:scale-[1.02] transition-all shadow-lg shadow-accent/20"
             >
               <div className="flex items-center gap-3">
-                <Heart className="w-5 h-5 fill-white" />
-                <span>Access <span className="underline">Patient Portal</span></span>
+                <span className="text-sm sm:text-base">Access <span className="underline">Patient Portal</span></span>
               </div>
               <LogIn className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
             </button>
@@ -133,9 +133,32 @@ function AppContent() {
   };
 
   return (
-    <div className="flex h-screen bg-surface">
-      <Sidebar activeTab={activeTab} setActiveTab={setActiveTab} />
-      <main className="flex-1 overflow-y-auto institutional-grid p-8 lg:p-12">
+    <div className="flex h-screen bg-surface flex-col lg:flex-row overflow-hidden">
+      <Sidebar 
+        activeTab={activeTab} 
+        setActiveTab={(id) => {
+          setActiveTab(id);
+          setIsMobileSidebarOpen(false);
+        }} 
+        isMobileOpen={isMobileSidebarOpen}
+        setIsMobileOpen={setIsMobileSidebarOpen}
+      />
+      
+      {/* Mobile Header */}
+      <div className="lg:hidden h-16 bg-brand flex items-center justify-between px-4 sticky top-0 z-40 shrink-0">
+        <div className="flex items-center gap-2">
+          <Microscope className="w-6 h-6 text-accent" />
+          <span className="font-serif font-bold text-lg text-white">MLMS</span>
+        </div>
+        <button 
+          onClick={() => setIsMobileSidebarOpen(true)}
+          className="p-2 text-white hover:bg-white/10 rounded-lg"
+        >
+          <MenuIcon className="w-6 h-6" />
+        </button>
+      </div>
+
+      <main className="flex-1 overflow-y-auto institutional-grid p-4 sm:p-8 lg:p-12 relative">
         <AnimatePresence mode="wait">
           <motion.div
             key={activeTab}
